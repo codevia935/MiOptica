@@ -1,0 +1,97 @@
+/* ============================================
+   HEADER
+   ============================================ */
+.header {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 243, 231, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(36, 26, 18, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+.header.con-scroll { box-shadow: 0 10px 30px -20px rgba(36, 26, 18, 0.4); }
+
+.header__contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-tinta);
+}
+.logo__ojo { width: 30px; height: 30px; }
+.logo__ojo .pupila-logo { transform-origin: center; animation: parpadeo-logo 6s ease-in-out infinite; }
+@keyframes parpadeo-logo {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+.nav { display: flex; align-items: center; gap: var(--space-lg); }
+.nav__enlaces { display: flex; gap: var(--space-md); }
+.nav__enlaces a {
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding-block: 0.3rem;
+  color: var(--color-tinta-suave);
+  transition: color 0.2s ease;
+}
+.nav__enlaces a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: var(--color-naranja);
+  transition: width 0.3s var(--ease-lente);
+}
+.nav__enlaces a:hover, .nav__enlaces a.activo { color: var(--color-tinta); }
+.nav__enlaces a:hover::after, .nav__enlaces a.activo::after { width: 100%; }
+
+.nav__cta { padding: 0.65rem 1.3rem; font-size: 0.9rem; }
+
+.nav__hamburguesa {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+.nav__hamburguesa span {
+  width: 24px;
+  height: 2px;
+  background: var(--color-tinta);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+@media (max-width: 840px) {
+  .nav__enlaces {
+    position: fixed;
+    top: 72px;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    background: var(--color-crema);
+    padding: var(--space-md);
+    gap: var(--space-sm);
+    transform: translateY(-130%);
+    transition: transform 0.35s var(--ease-lente);
+    border-bottom: 1px solid rgba(36,26,18,0.08);
+  }
+  .nav__enlaces.abierto { transform: translateY(0); }
+  .nav__hamburguesa { display: flex; }
+  .nav__cta { display: none; }
+}

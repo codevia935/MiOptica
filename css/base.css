@@ -1,0 +1,133 @@
+/* ============================================
+   BASE / RESET
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-crema);
+  color: var(--color-tinta);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-naranja-oscuro);
+  font-weight: 600;
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--color-naranja);
+  display: inline-block;
+}
+.eyebrow--centrado { justify-content: center; }
+
+/* --- Título con ojo: se usa junto a cada eyebrow de la página --- */
+.titulo-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: var(--space-sm);
+}
+.titulo-marca--centrado { justify-content: center; }
+
+.titulo-marca__ojo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-durazno);
+  color: var(--color-naranja-oscuro);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 2.1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  -webkit-mask-image: var(--mascara-ojo);
+  mask-image: var(--mascara-ojo);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transition: transform 0.25s var(--ease-lente), filter 0.25s var(--ease-lente), background 0.25s ease;
+}
+.boton:hover { animation: parpadeo-boton 0.45s var(--ease-lente); }
+@keyframes parpadeo-boton {
+  0%   { transform: translateY(0) scaleY(1); }
+  45%  { transform: translateY(-2px) scaleY(0.55); }
+  100% { transform: translateY(-4px) scaleY(1); }
+}
+
+.boton-primario {
+  background: var(--color-naranja);
+  color: var(--color-blanco);
+  filter: drop-shadow(0 12px 22px rgba(232, 100, 26, 0.5));
+}
+.boton-primario:hover {
+  background: var(--color-naranja-oscuro);
+  filter: drop-shadow(0 16px 26px rgba(232, 100, 26, 0.6));
+}
+
+.boton-secundario { background: var(--color-durazno); color: var(--color-tinta); }
+.boton-secundario:hover { background: var(--color-naranja-suave); color: var(--color-tinta); }
+
+.seccion { padding-block: var(--space-xl); }
+
+.seccion-titulo {
+  font-size: var(--fs-h2);
+  max-width: 640px;
+  margin-bottom: var(--space-md);
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--color-naranja-oscuro);
+  outline-offset: 3px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease-lente), transform 0.7s var(--ease-lente);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }

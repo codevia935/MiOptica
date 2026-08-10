@@ -1,0 +1,286 @@
+/* ============================================
+   PÁGINA: INICIO — hero (sin gráfico de ojo)
+   ============================================ */
+.hero {
+  padding-top: calc(88px + var(--space-xl));
+  padding-bottom: var(--space-xl);
+}
+.hero__contenido {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+}
+.hero__titulo { font-size: var(--fs-h1); color: var(--color-tinta); }
+.hero__titulo em { font-style: normal; color: var(--color-naranja); }
+.hero__texto {
+  margin-block: var(--space-sm) var(--space-md);
+  max-width: 46ch;
+  margin-inline: auto;
+  color: var(--color-tinta-suave);
+  font-size: 1.05rem;
+}
+.hero__acciones { display: flex; justify-content: center; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-lg); }
+.hero__stats { display: flex; justify-content: center; gap: var(--space-lg); flex-wrap: wrap; }
+.hero__stat strong { display: block; font-family: var(--font-display); font-size: 2rem; color: var(--color-tinta); }
+.hero__stat span { font-size: 0.85rem; color: var(--color-tinta-suave); }
+
+/* ============================================
+   SECCIÓN "NOSOTROS" — historia + imagen
+   ============================================ */
+.nosotros__intro-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+.nosotros__parrafo { color: var(--color-tinta-suave); margin-bottom: var(--space-sm); }
+.nosotros__parrafo:last-child { margin-bottom: 0; }
+
+.nosotros__intro-imagen {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: var(--shadow-suave);
+}
+.nosotros__intro-imagen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(36,26,18,0.35));
+  pointer-events: none;
+}
+.nosotros__intro-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-lente);
+}
+.nosotros__intro-imagen:hover img { transform: scale(1.05); }
+
+@media (max-width: 900px) {
+  .nosotros__intro-grid { grid-template-columns: 1fr; text-align: center; }
+  .nosotros__intro-imagen { max-width: 420px; margin-inline: auto; }
+}
+
+/* --- Subtítulos centrados reutilizados en trayectoria / sucursales / reconocimientos --- */
+.nosotros__subtitulo { font-size: var(--fs-h3); margin-bottom: var(--space-lg); }
+.nosotros__subtitulo--centrado { text-align: center; }
+
+/* --- Línea de tiempo en zigzag --- */
+.nosotros__linea-tiempo { margin-bottom: var(--space-xl); }
+
+.linea__lista {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.linea__lista::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, transparent, var(--color-naranja-suave) 4%, var(--color-naranja-suave) 96%, transparent);
+}
+
+.linea__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  align-items: center;
+  gap: var(--space-md);
+}
+.linea__item:nth-child(odd) .linea__tarjeta { grid-column: 1; text-align: right; }
+.linea__item:nth-child(even) .linea__tarjeta { grid-column: 3; text-align: left; }
+.linea__item .linea__marcador { grid-column: 2; }
+
+.linea__marcador {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-crema);
+  border: 3px solid var(--color-naranja);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-naranja-oscuro);
+  z-index: 2;
+  transition: transform 0.4s var(--ease-lente), background 0.4s ease, color 0.4s ease;
+}
+.linea__item.activo .linea__marcador {
+  background: var(--color-naranja);
+  color: var(--color-blanco);
+  transform: scale(1.12);
+}
+
+.linea__tarjeta {
+  background: var(--color-durazno);
+  border-radius: var(--radius-card);
+  padding: var(--space-sm) var(--space-md);
+}
+.linea__categoria {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--color-naranja-oscuro);
+  background: var(--color-crema);
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+.linea__anio {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-naranja-oscuro);
+  font-size: 1.2rem;
+  margin-bottom: 0.2rem;
+}
+.linea__titulo { font-size: 1.05rem; margin-bottom: 0.3rem; }
+.linea__item p:last-child { font-size: 0.88rem; color: var(--color-tinta-suave); }
+
+@media (max-width: 760px) {
+  .linea__lista::before { left: 20px; }
+  .linea__item { grid-template-columns: 40px 1fr; gap: var(--space-sm); }
+  .linea__item:nth-child(odd) .linea__tarjeta,
+  .linea__item:nth-child(even) .linea__tarjeta { grid-column: 2; text-align: left; }
+  .linea__item .linea__marcador { grid-column: 1; }
+  .linea__marcador { width: 40px; height: 40px; }
+  .linea__marcador svg { width: 16px; height: 16px; }
+}
+
+/* --- Mini galería de sucursales --- */
+.nosotros__sucursales-mini { margin-bottom: var(--space-xl); }
+
+.nosotros__sucursales-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+.nosotros__sucursal-foto {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+.nosotros__sucursal-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-lente), filter 0.5s ease;
+  filter: grayscale(0.25);
+}
+.nosotros__sucursal-foto:hover img { transform: scale(1.08); filter: grayscale(0); }
+.nosotros__sucursal-foto figcaption {
+  position: absolute;
+  left: var(--space-sm);
+  bottom: var(--space-sm);
+  color: var(--color-blanco);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+}
+.nosotros__sucursal-foto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(36,26,18,0.55));
+}
+
+@media (max-width: 700px) {
+  .nosotros__sucursales-grid { grid-template-columns: 1fr; }
+}
+
+/* --- Tarjetas de premios (clicables) --- */
+.premios__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+.premio {
+  position: relative;
+  border: none;
+  background: var(--color-durazno);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  aspect-ratio: 4 / 5;
+  transition: transform 0.3s var(--ease-lente), box-shadow 0.3s ease;
+}
+.premio:hover, .premio:focus-visible { transform: translateY(-6px); box-shadow: var(--shadow-suave); }
+.premio img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-lente); }
+.premio:hover img { transform: scale(1.08); }
+.premio__info {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: var(--space-sm);
+  background: linear-gradient(180deg, transparent, rgba(36,26,18,0.78) 55%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.premio__titulo { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--color-blanco); }
+.premio__ver { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-naranja-suave); font-weight: 600; }
+
+@media (max-width: 700px) {
+  .premios__grid { grid-template-columns: 1fr; }
+  .premio { aspect-ratio: 16 / 10; }
+}
+
+/* --- Modal de detalle del premio --- */
+.premio-modal {
+  border: none;
+  border-radius: var(--radius-card);
+  padding: 0;
+  max-width: 480px;
+  width: min(90vw, 480px);
+  background: var(--color-crema);
+  box-shadow: var(--shadow-suave);
+  overflow: hidden;
+}
+.premio-modal::backdrop { background: rgba(36, 26, 18, 0.55); backdrop-filter: blur(2px); }
+.premio-modal[open] { animation: premio-modal-in 0.35s var(--ease-lente); }
+@keyframes premio-modal-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.premio-modal__imagen { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.premio-modal__contenido { padding: var(--space-md); }
+.premio-modal__fecha {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-naranja-oscuro);
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.premio-modal__titulo { font-size: 1.3rem; margin-bottom: 0.3rem; }
+.premio-modal__entidad { color: var(--color-tinta-suave); font-size: 0.9rem; margin-bottom: var(--space-sm); }
+.premio-modal__descripcion { font-size: 0.95rem; color: var(--color-tinta); }
+.premio-modal__cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(36, 26, 18, 0.55);
+  color: var(--color-blanco);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}

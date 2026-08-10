@@ -1,0 +1,169 @@
+/* ============================================
+   LABORATORIO
+   ============================================ */
+.laboratorio__intro {
+  color: var(--color-tinta-suave);
+  max-width: 62ch;
+  margin-bottom: var(--space-lg);
+}
+
+.laboratorio__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+/* --- Tarjeta: foto + título elegante superpuesto --- */
+.trat {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-suave);
+  transition: transform 0.4s var(--ease-lente), box-shadow 0.4s ease;
+}
+.trat:hover, .trat:focus-visible {
+  transform: translateY(-8px);
+  box-shadow: 0 28px 46px -18px rgba(36, 26, 18, 0.4);
+}
+
+.trat__foto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.trat__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-lente);
+}
+.trat:hover .trat__foto img { transform: scale(1.08); }
+
+.trat__velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(36,26,18,0.05) 30%, rgba(36,26,18,0.85) 100%);
+}
+
+.trat__badge {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(251, 243, 231, 0.9);
+  color: var(--color-naranja-oscuro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.trat__titulo {
+  position: absolute;
+  left: var(--space-sm);
+  right: var(--space-sm);
+  bottom: var(--space-sm);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.4rem;
+  color: var(--color-blanco);
+  line-height: 1.15;
+  text-shadow: 0 2px 14px rgba(0,0,0,0.35);
+}
+
+@media (max-width: 900px) {
+  .laboratorio__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .laboratorio__grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   MODAL DE DETALLE DE TRATAMIENTO
+   ============================================ */
+.trat-modal {
+  border: none;
+  border-radius: var(--radius-card);
+  padding: 0;
+  max-width: 540px;
+  width: min(92vw, 540px);
+  max-height: 88vh;
+  background: var(--color-crema);
+  box-shadow: var(--shadow-suave);
+  overflow-y: auto;
+}
+.trat-modal::backdrop { background: rgba(36, 26, 18, 0.6); backdrop-filter: blur(2px); }
+.trat-modal[open] { animation: trat-modal-in 0.35s var(--ease-lente); }
+@keyframes trat-modal-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.trat-modal__imagen { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.trat-modal__contenido { padding: var(--space-md); }
+
+.trat-modal__titulo {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.5rem;
+  margin-bottom: var(--space-sm);
+}
+
+.trat-modal__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--color-naranja-oscuro);
+  margin-top: var(--space-sm);
+  margin-bottom: 0.4rem;
+}
+.trat-modal__label:first-of-type { margin-top: 0; }
+
+.trat-modal__sirve { font-size: 0.95rem; color: var(--color-tinta); }
+
+.trat-modal__lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.trat-modal__lista li {
+  position: relative;
+  padding-left: 1.3rem;
+  font-size: 0.9rem;
+  color: var(--color-tinta);
+}
+.trat-modal__lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-naranja);
+}
+.trat-modal__lista--materiales li::before { background: var(--color-tinta-suave); }
+
+.trat-modal__cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(36, 26, 18, 0.6);
+  color: var(--color-blanco);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 3;
+}

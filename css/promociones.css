@@ -1,0 +1,195 @@
+/* ============================================
+   PROMOCIONES
+   ============================================ */
+.promos__intro {
+  color: var(--color-tinta-suave);
+  max-width: 60ch;
+  margin-bottom: var(--space-lg);
+}
+
+/* --- Filtros --- */
+.promos__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: var(--space-lg);
+}
+.promos__filtro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(36, 26, 18, 0.15);
+  background: var(--color-blanco);
+  color: var(--color-tinta-suave);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.promos__filtro svg { color: currentColor; }
+.promos__filtro:hover { border-color: var(--color-naranja); }
+.promos__filtro.activo {
+  background: var(--color-naranja);
+  border-color: var(--color-naranja);
+  color: var(--color-blanco);
+}
+
+/* --- Grid de tarjetas --- */
+.promos__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.promo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  background: var(--color-durazno);
+  border: none;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-lente), box-shadow 0.35s ease, opacity 0.35s ease, filter 0.35s ease;
+}
+.promo:hover, .promo:focus-visible {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-suave);
+}
+
+/* Las promociones ya finalizadas quedan atenuadas, pero siguen visibles */
+.promo[data-estado-actual="finalizada"] {
+  opacity: 0.55;
+  filter: grayscale(0.5);
+}
+.promo[data-estado-actual="finalizada"]:hover { transform: none; box-shadow: none; }
+
+.promo__foto { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.promo__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-lente);
+}
+.promo:hover .promo__foto img { transform: scale(1.08); }
+
+.promo__estado {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-blanco);
+}
+.promo[data-estado-actual="vigente"] .promo__estado { background: #2E9E5B; }
+.promo[data-estado-actual="proxima"] .promo__estado { background: var(--color-naranja-oscuro); }
+.promo[data-estado-actual="finalizada"] .promo__estado { background: rgba(36,26,18,0.55); }
+
+.promo__cuerpo { padding: var(--space-md); display: flex; flex-direction: column; gap: 0.4rem; }
+
+.promo__categoria {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--color-naranja-oscuro);
+}
+.promo__titulo { font-family: var(--font-display); font-size: 1.15rem; }
+.promo__vigencia { font-size: 0.85rem; color: var(--color-tinta-suave); }
+.promo__ver { margin-top: 0.3rem; font-size: 0.85rem; font-weight: 600; color: var(--color-naranja-oscuro); }
+
+.promos__vacio {
+  text-align: center;
+  color: var(--color-tinta-suave);
+  padding-block: var(--space-lg);
+}
+
+@media (max-width: 900px) {
+  .promos__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .promos__grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   MODAL DE DETALLE DE PROMOCIÓN
+   ============================================ */
+.promo-modal {
+  border: none;
+  border-radius: var(--radius-card);
+  padding: 0;
+  max-width: 500px;
+  width: min(92vw, 500px);
+  max-height: 88vh;
+  background: var(--color-crema);
+  box-shadow: var(--shadow-suave);
+  overflow-y: auto;
+}
+.promo-modal::backdrop { background: rgba(36, 26, 18, 0.6); backdrop-filter: blur(2px); }
+.promo-modal[open] {
+  animation: promo-modal-in 0.35s var(--ease-lente);
+}
+@keyframes promo-modal-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.promo-modal__imagen { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.promo-modal__contenido { padding: var(--space-md); }
+
+.promo-modal__estado {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-blanco);
+  margin-bottom: 0.5rem;
+}
+.promo-modal[data-estado-actual="vigente"] .promo-modal__estado,
+.promo-modal .promo-modal__estado[data-vigente] { background: #2E9E5B; }
+
+.promo-modal__titulo { font-size: 1.35rem; margin-bottom: 0.2rem; }
+.promo-modal__vigencia { font-size: 0.88rem; color: var(--color-tinta-suave); margin-bottom: var(--space-sm); }
+.promo-modal__descripcion { font-size: 0.95rem; margin-bottom: var(--space-sm); }
+
+.promo-modal__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--color-tinta-suave);
+  margin-bottom: 0.2rem;
+}
+.promo-modal__dirigido,
+.promo-modal__sucursales {
+  font-size: 0.9rem;
+  margin-bottom: var(--space-sm);
+}
+
+.promo-modal__cta { margin-top: var(--space-sm); width: 100%; }
+
+.promo-modal__cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(36, 26, 18, 0.6);
+  color: var(--color-blanco);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 3;
+}

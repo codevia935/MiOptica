@@ -1,0 +1,83 @@
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer { padding-block: var(--space-lg) var(--space-md); color: var(--color-tinta); }
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: var(--space-md);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid rgba(36, 26, 18, 0.12);
+}
+
+.footer__marca .logo { margin-bottom: var(--space-sm); }
+.footer__marca p { color: var(--color-tinta-suave); font-size: 0.9rem; max-width: 32ch; margin-bottom: var(--space-sm); }
+
+.footer__redes { display: flex; gap: 0.7rem; }
+.footer__redes a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(36, 26, 18, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, transform 0.25s ease, border-color .25s ease;
+}
+.footer__redes a svg { width: 18px; height: 18px; }
+.footer__redes a:hover {
+  background: var(--color-naranja);
+  border-color: var(--color-naranja);
+  color: var(--color-blanco);
+  transform: translateY(-4px);
+}
+
+.footer__col h4 { font-family: var(--font-display); font-size: 1rem; margin-bottom: var(--space-sm); }
+.footer__col ul { display: flex; flex-direction: column; gap: 0.55rem; }
+.footer__col a, .footer__col li { font-size: 0.9rem; color: var(--color-tinta-suave); }
+.footer__col a:hover { color: var(--color-naranja-oscuro); }
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: var(--space-md);
+  font-size: 0.8rem;
+  color: var(--color-tinta-suave);
+}
+
+@media (max-width: 800px) { .footer__top { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 500px) { .footer__top { grid-template-columns: 1fr; } }
+
+/* ============================================
+   BOTÓN FLOTANTE DE WHATSAPP
+   ============================================ */
+.whatsapp-flotante {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  width: 64px;
+  height: 64px;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-mask-image: var(--mascara-ojo);
+  mask-image: var(--mascara-ojo);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  filter: drop-shadow(0 14px 24px rgba(37, 211, 102, 0.55));
+  z-index: 90;
+  animation: pulso-whatsapp 2.6s ease-in-out infinite;
+  transition: transform 0.25s var(--ease-lente);
+}
+.whatsapp-flotante:hover { animation: parpadeo-boton 0.45s var(--ease-lente); }
+.whatsapp-flotante svg { width: 26px; height: 26px; }
+@keyframes pulso-whatsapp {
+  0%, 100% { filter: drop-shadow(0 14px 24px rgba(37, 211, 102, 0.55)); }
+  50% { filter: drop-shadow(0 16px 30px rgba(37, 211, 102, 0.85)); }
+}
