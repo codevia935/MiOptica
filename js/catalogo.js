@@ -2,6 +2,7 @@
   "use strict";
 
   const RUTA_JSON = "catalogo/productos.json";
+  const PRODUCTOS_POR_PAGINA = 24;
 
   const elGrid = document.getElementById("catalogo-grid");
   const elTabs = document.getElementById("catalogo-tabs");
@@ -26,6 +27,17 @@
 
   const NUMERO_WHATSAPP = "59172545552";
 
+  // Contenedor de paginación: si no existe en el HTML, se crea al vuelo
+  // justo después de la grilla de productos.
+  let elPaginacion = document.getElementById("catalogo-paginacion");
+  if (!elPaginacion) {
+    elPaginacion = document.createElement("nav");
+    elPaginacion.id = "catalogo-paginacion";
+    elPaginacion.className = "catalogo__paginacion";
+    elPaginacion.setAttribute("aria-label", "Paginación de resultados");
+    elGrid.insertAdjacentElement("afterend", elPaginacion);
+  }
+
   let datos = { sucursales: [] };
   // Mapa: id_producto -> { producto, sucursales: [nombres] }
   let productosUnicos = new Map();
@@ -33,7 +45,8 @@
   let estado = {
     sucursal: "todas",
     categoria: "todas",
-    busqueda: ""
+    busqueda: "",
+    pagina: 1
   };
 
   const paramsUrl = new URLSearchParams(window.location.search);
@@ -75,6 +88,7 @@
       boton.dataset.sucursal = String(sucursal.id);
       boton.addEventListener("click", () => {
         estado.sucursal = String(sucursal.id);
+        estado.pagina = 1;
         actualizarTabsActivas();
         renderizar();
       });
@@ -84,6 +98,7 @@
     const botonTodas = elTabs.querySelector('[data-sucursal="todas"]');
     botonTodas.addEventListener("click", () => {
       estado.sucursal = "todas";
+      estado.pagina = 1;
       actualizarTabsActivas();
       renderizar();
     });
@@ -191,10 +206,8 @@
     nombre.textContent = p.nombre || "Producto sin nombre";
     cuerpo.appendChild(nombre);
 
-    const precio = document.createElement("span");
-    precio.className = "producto__precio";
-    precio.textContent = formatearPrecio(p.precio);
-    cuerpo.appendChild(precio);
+    // Precio intencionalmente NO se muestra en la tarjeta.
+    // Se sigue mostrando en el modal de detalle (ver abrirModalProducto).
 
     const chipSucursales = document.createElement("span");
     chipSucursales.className = "producto__stock-chip";
@@ -212,6 +225,76 @@
     return tarjeta;
   }
 
+  function renderizarPaginacion(totalPaginas, totalResultados) {
+    elPaginacion.innerHTML = "";
+
+    if (totalPaginas <= 1) {
+      elPaginacion.hidden = true;
+      return;
+    }
+    elPaginacion.hidden = false;
+
+    function crearBoton(etiqueta, pagina, opciones) {
+      opciones = opciones || {};
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "catalogo__pagina-btn";
+      boton.textContent = etiqueta;
+      if (opciones.activo) {
+        boton.classList.add("activo");
+        boton.setAttribute("aria-current", "page");
+      }
+      if (opciones.deshabilitado) {
+        boton.disabled = true;
+      } else {
+        boton.addEventListener("click", () => {
+          estado.pagina = pagina;
+          renderizar();
+          elGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+      return boton;
+    }
+
+    function crearPuntosSuspensivos() {
+      const span = document.createElement("span");
+      span.className = "catalogo__pagina-puntos";
+      span.textContent = "…";
+      return span;
+    }
+
+    const paginaActual = estado.pagina;
+
+    elPaginacion.appendChild(
+      crearBoton("‹ Anterior", paginaActual - 1, { deshabilitado: paginaActual === 1 })
+    );
+
+    // Ventana de páginas visibles alrededor de la actual (máx. 5 números)
+    const rango = 1;
+    const paginas = new Set([1, totalPaginas]);
+    for (let i = paginaActual - rango; i <= paginaActual + rango; i++) {
+      if (i >= 1 && i <= totalPaginas) paginas.add(i);
+    }
+    const paginasOrdenadas = Array.from(paginas).sort((a, b) => a - b);
+
+    let anterior = 0;
+    paginasOrdenadas.forEach((num) => {
+      if (anterior && num - anterior > 1) {
+        elPaginacion.appendChild(crearPuntosSuspensivos());
+      }
+      elPaginacion.appendChild(
+        crearBoton(String(num), num, { activo: num === paginaActual })
+      );
+      anterior = num;
+    });
+
+    elPaginacion.appendChild(
+      crearBoton("Siguiente ›", paginaActual + 1, {
+        deshabilitado: paginaActual === totalPaginas
+      })
+    );
+  }
+
   function renderizar() {
     elGrid.innerHTML = "";
     const filtrados = obtenerProductosFiltrados();
@@ -224,15 +307,25 @@
     if (filtrados.length === 0) {
       elVacio.hidden = false;
       elGrid.hidden = true;
+      elPaginacion.hidden = true;
       return;
     }
 
     elVacio.hidden = true;
     elGrid.hidden = false;
 
+    const totalPaginas = Math.max(1, Math.ceil(filtrados.length / PRODUCTOS_POR_PAGINA));
+    if (estado.pagina > totalPaginas) estado.pagina = totalPaginas;
+    if (estado.pagina < 1) estado.pagina = 1;
+
+    const inicio = (estado.pagina - 1) * PRODUCTOS_POR_PAGINA;
+    const paginaDeProductos = filtrados.slice(inicio, inicio + PRODUCTOS_POR_PAGINA);
+
     const fragmento = document.createDocumentFragment();
-    filtrados.forEach((entrada) => fragmento.appendChild(crearTarjetaProducto(entrada)));
+    paginaDeProductos.forEach((entrada) => fragmento.appendChild(crearTarjetaProducto(entrada)));
     elGrid.appendChild(fragmento);
+
+    renderizarPaginacion(totalPaginas, filtrados.length);
   }
 
   function abrirModalProducto(entrada) {
@@ -264,11 +357,13 @@
   function inicializarEventos() {
     elBuscador.addEventListener("input", (evento) => {
       estado.busqueda = evento.target.value;
+      estado.pagina = 1;
       renderizar();
     });
 
     elCategoria.addEventListener("change", (evento) => {
       estado.categoria = evento.target.value;
+      estado.pagina = 1;
       renderizar();
     });
 
@@ -276,6 +371,7 @@
       estado.sucursal = "todas";
       estado.categoria = "todas";
       estado.busqueda = "";
+      estado.pagina = 1;
       elBuscador.value = "";
       elCategoria.value = "todas";
       actualizarTabsActivas();
