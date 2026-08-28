@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Catálogo — MiOptica</title>
+<meta name="description" content="Explora el catálogo de armazones y productos de MiOptica, disponibles por sucursal en La Paz." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/catalogo.css">
+<link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="icon-whatsapp" viewBox="0 0 32 32">
+    <path fill="currentColor" d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-1.8c1.9 1 4 1.6 6.3 1.6 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-2 0-3.9-.5-5.6-1.5l-.4-.2-4.6 1.1 1.1-4.5-.3-.4C4.9 17.6 4.3 15.8 4.3 15 4.3 9.1 9.6 4 16 4s11.7 5.1 11.7 11S22.4 24.8 16 24.8z"/>
+    <path fill="currentColor" d="M21.6 18.1c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.4z"/>
+  </symbol>
+  <symbol id="icon-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5H16.7V3.6C16.4 3.6 15.4 3.5 14.2 3.5c-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.7v8h3.5z"/></symbol>
+  <symbol id="icon-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.5 3c.3 1.9 1.6 3.4 3.5 3.7v2.6c-1.3 0-2.5-.4-3.5-1.1v6.3c0 3.2-2.6 5.5-5.5 5.5S5.5 17.7 5.5 14.5c0-3 2.3-5.4 5.3-5.5v2.7c-1.5.1-2.7 1.3-2.7 2.8 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9V3h2.6z"/></symbol>
+  <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2zm0 5.9a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6zM16.9 8a.9.9 0 1 1-1.8 0 .9.9 0 0 1 1.8 0zM21 7.6c-.1-1.2-.4-2.2-1.2-3-.8-.8-1.8-1.1-3-1.2C15.6 3.3 14 3.3 12 3.3s-3.6 0-4.8.1c-1.2.1-2.2.4-3 1.2-.8.8-1.1 1.8-1.2 3C3 8.8 3 10.4 3 12s0 3.2.1 4.4c.1 1.2.4 2.2 1.2 3 .8.8 1.8 1.1 3 1.2 1.2.1 2.8.1 4.8.1s3.6 0 4.8-.1c1.2-.1 2.2-.4 3-1.2.8-.8 1.1-1.8 1.2-3 .1-1.2.1-2.8.1-4.4s0-3.2-.1-4.4zM19.4 17.3c-.1.9-.4 1.6-.9 2.1-.5.5-1.2.8-2.1.9-1.1.1-2.6.1-4.4.1s-3.3 0-4.4-.1c-.9-.1-1.6-.4-2.1-.9-.5-.5-.8-1.2-.9-2.1C4.5 16.2 4.4 14.7 4.4 12s.1-3.3.2-4.4c.1-.9.4-1.6.9-2.1.5-.5 1.2-.8 2.1-.9C8.7 4.5 10.2 4.4 12 4.4s3.3.1 4.4.2c.9.1 1.6.4 2.1.9.5.5.8 1.2.9 2.1.1 1.1.2 2.6.2 4.4s-.1 3.3-.2 4.4z"/></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></symbol>
+  <symbol id="icon-empty" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 7l8-4 8 4-8 4-8-4zM4 7v10l8 4M20 7v10l-8 4M4 7l8 4M20 7l-8 4"/></symbol>
+</svg>
+
+<header class="header">
+  <div class="contenedor header__contenido">
+    <a href="index.html" class="logo">
+      <svg class="logo__ojo" viewBox="0 0 30 30" aria-hidden="true">
+        <path d="M2,15 C8,4 22,4 28,15 C22,26 8,26 2,15 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle class="pupila-logo" cx="15" cy="15" r="6" fill="var(--color-naranja)"/>
+      </svg>
+      MiOptica
+    </a>
+
+     <nav class="nav">
+      <button class="nav__hamburguesa" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__enlaces">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="sucursales.html">Sucursales</a></li>
+        <li><a href="catalogo.html" class="activo">Catálogo</a></li>
+        <li><a href="promociones.html">Promociones</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <a href="https://wa.me/59172545552" target="_blank" rel="noopener" class="boton boton-primario nav__cta">
+        <svg width="18" height="18" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+        WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="catalogo" class="seccion catalogo">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">Nuestro catálogo</h2>
+      <p class="catalogo__intro">
+        Mirá los armazones y productos disponibles en cada sucursal. El stock se actualiza según lo que tenemos físicamente en tienda.
+      </p>
+
+      <!-- Barra de filtros -->
+      <div class="catalogo__filtros">
+        <div class="catalogo__tabs" id="catalogo-tabs" role="tablist" aria-label="Filtrar por sucursal">
+          <button type="button" class="catalogo__tab activo" data-sucursal="todas" role="tab" aria-selected="true">Todas</button>
+          <!-- Tabs de sucursales se insertan por JS -->
+        </div>
+
+        <div class="catalogo__busqueda-fila">
+          <label class="catalogo__buscador">
+            <svg width="18" height="18" aria-hidden="true"><use href="#icon-search"/></svg>
+            <input type="search" id="catalogo-buscador" placeholder="Buscar por nombre, marca o modelo…" autocomplete="off">
+          </label>
+
+          <select id="catalogo-categoria" class="catalogo__select" aria-label="Filtrar por categoría">
+            <option value="todas">Todas las categorías</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="catalogo__resultados" id="catalogo-resultados" aria-live="polite"></p>
+
+      <!-- Grilla de productos -->
+      <div class="catalogo__grid" id="catalogo-grid">
+        <!-- Tarjetas de producto se insertan por JS -->
+      </div>
+
+      <!-- Estado vacío -->
+      <div class="catalogo__vacio" id="catalogo-vacio" hidden>
+        <svg width="40" height="40" aria-hidden="true"><use href="#icon-empty"/></svg>
+        <p>No encontramos productos con ese filtro.</p>
+        <button type="button" class="boton boton-secundario" id="catalogo-limpiar">Limpiar filtros</button>
+      </div>
+
+      <!-- Estado de carga -->
+      <div class="catalogo__cargando" id="catalogo-cargando">
+        <div class="catalogo__spinner" aria-hidden="true"></div>
+        <p>Cargando catálogo…</p>
+      </div>
+
+      <!-- Estado de error -->
+      <div class="catalogo__error" id="catalogo-error" hidden>
+        <p>No pudimos cargar el catálogo en este momento.</p>
+        <a class="boton boton-primario" href="https://wa.me/59172545552?text=Hola%2C%20quisiera%20consultar%20el%20catálogo%20de%20productos" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal de detalle de producto -->
+<dialog class="producto-modal" id="producto-modal">
+  <button type="button" class="producto-modal__cerrar" id="producto-modal-cerrar" aria-label="Cerrar">&times;</button>
+  <div class="producto-modal__imagen">
+    <img id="producto-modal-img" src="" alt="">
+  </div>
+  <div class="producto-modal__contenido">
+    <span class="producto-modal__categoria" id="producto-modal-categoria"></span>
+    <h3 class="producto-modal__nombre" id="producto-modal-nombre"></h3>
+    <p class="producto-modal__marca" id="producto-modal-marca"></p>
+    <p class="producto-modal__descripcion" id="producto-modal-descripcion"></p>
+    <p class="producto-modal__precio" id="producto-modal-precio"></p>
+    <p class="producto-modal__sucursales-label">Disponible en</p>
+    <div class="producto-modal__sucursales" id="producto-modal-sucursales"></div>
+    <a class="boton boton-primario" id="producto-modal-whatsapp" target="_blank" rel="noopener">
+      <svg width="18" height="18"><use href="#icon-whatsapp"/></svg>
+      Consultar disponibilidad
+    </a>
+  </div>
+</dialog>
+
+<footer class="footer">
+  <div class="contenedor footer__top">
+    <div class="footer__marca">
+      <a href="index.html" class="logo">
+        <svg class="logo__ojo" viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M2,15 C8,4 22,4 28,15 C22,26 8,26 2,15 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle class="pupila-logo" cx="15" cy="15" r="6" fill="var(--color-naranja)"/>
+        </svg>
+        MiOptica
+      </a>
+      <p>Cuidando la salud visual de La Paz desde hace más de 15 años, en 3 sucursales.</p>
+      <div class="footer__redes">
+        <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18"><use href="#icon-facebook"/></svg></a>
+        <a href="https://tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18"><use href="#icon-tiktok"/></svg></a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18"><use href="#icon-instagram"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="sucursales.html">Sucursales</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Sucursales</h4>
+      <ul>
+        <li>Central</li>
+        <li>Miraflores</li>
+        <li>Medicentro</li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/59170000000" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li>info@miopticabolivia.com</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="contenedor footer__bottom">
+    <span>© 2026 MiOptica. Todos los derechos reservados.</span>
+    <span>Sitio de demostración — reemplazar datos de ejemplo</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/59170000000?text=Hola%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" class="whatsapp-flotante" aria-label="Escribir por WhatsApp">
+  <svg width="26" height="26" fill="#FFFFFF"><use href="#icon-whatsapp"/></svg>
+</a>
+
+<script src="js/nav.js"></script>
+<script src="js/catalogo.js"></script>
+</body>
+</html>
