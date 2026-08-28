@@ -337,7 +337,6 @@
     modalNombre.textContent = p.nombre || "Producto sin nombre";
     modalMarca.textContent = [p.marca, p.modelo].filter(Boolean).join(" · ");
     modalDescripcion.textContent = p.descripcion || "";
-    modalPrecio.textContent = formatearPrecio(p.precio);
 
     modalSucursales.innerHTML = "";
     entrada.sucursales.forEach((sucursal) => {
