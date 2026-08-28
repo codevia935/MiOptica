@@ -209,6 +209,23 @@
   .catalogo { padding-inline: var(--space-sm); }
   .catalogo__busqueda-fila { flex-direction: column; }
   .catalogo__select { flex-basis: auto; }
+
+  .catalogo__buscador {
+    padding: 0.5rem 0.8rem;
+    gap: 0.4rem;
+  }
+  .catalogo__buscador svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+  .catalogo__buscador input {
+    font-size: 0.85rem;
+  }
+  .catalogo__select {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.85rem;
+  }
 }
 
 /* --- Estados: vacío / carga / error --- */
