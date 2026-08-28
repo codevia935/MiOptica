@@ -30,9 +30,85 @@
   font-size: 1.05rem;
 }
 .hero__acciones { display: flex; justify-content: center; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-lg); }
-.hero__stats { display: flex; justify-content: center; gap: var(--space-lg); flex-wrap: wrap; }
-.hero__stat strong { display: block; font-family: var(--font-display); font-size: 2rem; color: var(--color-tinta); }
-.hero__stat span { font-size: 0.85rem; color: var(--color-tinta-suave); }
+.hero__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.hero__stat {
+  background: var(--color-durazno);
+  border-radius: var(--radius-card);
+  padding: var(--space-sm) var(--space-xs, 0.5rem);
+  text-align: center;
+  transition: transform 0.3s var(--ease-lente), box-shadow 0.3s ease;
+}
+
+.hero__stat:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-suave);
+}
+
+.hero__stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--color-naranja-oscuro);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.hero__stat span {
+  font-size: 0.78rem;
+  color: var(--color-tinta-suave);
+  line-height: 1.25;
+}
+
+/* Celular: tarjetas apiladas, número y texto en línea */
+@media (max-width: 600px) {
+  .hero__stats {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .hero__stat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.85rem var(--space-sm);
+  }
+
+  .hero__stat strong {
+    margin-bottom: 0;
+    font-size: 1.5rem;
+  }
+
+  .hero__stat span {
+    text-align: left;
+  }
+}
+.hero__stat-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 0.5rem;
+  border-radius: 50%;
+  background: var(--color-crema);
+  color: var(--color-naranja);
+  border: 1.5px solid var(--color-naranja-suave);
+}
+
+@media (max-width: 600px) {
+  .hero__stat-icono {
+    margin: 0;
+    flex-shrink: 0;
+  }
+}
 
 /* ============================================
    SECCIÓN "NOSOTROS" — historia + imagen
