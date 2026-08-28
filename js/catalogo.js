@@ -21,7 +21,6 @@
   const modalNombre = document.getElementById("producto-modal-nombre");
   const modalMarca = document.getElementById("producto-modal-marca");
   const modalDescripcion = document.getElementById("producto-modal-descripcion");
-  const modalPrecio = document.getElementById("producto-modal-precio");
   const modalSucursales = document.getElementById("producto-modal-sucursales");
   const modalWhatsapp = document.getElementById("producto-modal-whatsapp");
 
@@ -305,14 +304,18 @@
         : filtrados.length + " productos encontrados";
 
     if (filtrados.length === 0) {
-      elVacio.hidden = false;
-      elGrid.hidden = true;
-      elPaginacion.hidden = true;
-      return;
-    }
+    elVacio.hidden = false;
+    elVacio.style.display = "flex";
+    elGrid.hidden = true;
+    elGrid.style.display = "none";
+    elPaginacion.hidden = true;
+    return;
+  }
 
-    elVacio.hidden = true;
-    elGrid.hidden = false;
+  elVacio.hidden = true;
+  elVacio.style.display = "none";
+  elGrid.hidden = false;
+  elGrid.style.display = "";
 
     const totalPaginas = Math.max(1, Math.ceil(filtrados.length / PRODUCTOS_POR_PAGINA));
     if (estado.pagina > totalPaginas) estado.pagina = totalPaginas;
@@ -396,12 +399,15 @@
       construirTabsSucursales();
       construirCategorias();
 
-      elCargando.hidden = true;
-      renderizar();
+     elCargando.hidden = true;
+    elCargando.style.display = "none";
+    renderizar();
     } catch (error) {
       console.error("[CATALOGO]", error);
       elCargando.hidden = true;
+      elCargando.style.display = "none";
       elError.hidden = false;
+      elError.style.display = "flex";
     }
   }
 

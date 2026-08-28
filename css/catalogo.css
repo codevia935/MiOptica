@@ -370,8 +370,8 @@
   padding: 0 0.3rem;
   color: #999;
 }
-.catalogo__vacio[hidden],
-.catalogo__cargando[hidden],
-.catalogo__error[hidden] {
-  display: none;
+#catalogo-vacio[hidden],
+#catalogo-cargando[hidden],
+#catalogo-error[hidden] {
+  display: none !important;
 }
