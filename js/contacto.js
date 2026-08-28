@@ -1,10 +1,4 @@
-// ============================================
-// CONTACTO — arma un enlace de WhatsApp (wa.me) con los datos del formulario
-// IMPORTANTE: reemplazar NUMERO_WHATSAPP más abajo por el número real
-// de la propietaria, en formato internacional sin signos ni espacios.
-// Ejemplo Bolivia: "59170000000"
-// ============================================
-const NUMERO_WHATSAPP = "59170000000"; // TODO: reemplazar por el número real
+const NUMERO_WHATSAPP = "59172545552";
 
 document.addEventListener("DOMContentLoaded", () => {
   const formulario = document.getElementById("form-contacto");
@@ -15,22 +9,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const nombre = formulario.nombre.value.trim();
     const sucursal = formulario.sucursal.value;
-    const mensaje = formulario.mensaje.value.trim();
+    let mensaje = formulario.mensaje.value.trim();
 
     if (!nombre || !mensaje) {
       formulario.reportValidity();
       return;
     }
 
+    const terminaConPuntuacion = /[.?!]$/.test(mensaje);
+    if (!terminaConPuntuacion) {
+      mensaje += ".";
+    }
+
+    const mensajeUnido = mensaje.charAt(0).toLowerCase() + mensaje.slice(1);
+
     const texto =
-      `Hola, soy ${nombre}. ` +
-      `Quisiera hacer una consulta sobre la sucursal ${sucursal}. ` +
-      `${mensaje}`;
+      `Hola, soy ${nombre} Quisiera hacer una consulta sobre la sucursal ${sucursal}: ` +
+      `${mensajeUnido}`;
 
     const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(texto)}`;
     window.open(url, "_blank", "noopener");
   });
 });
-
-// Los botones de WhatsApp de cada sucursal y el flotante ya usan enlaces
-// wa.me directos en el HTML, así que no necesitan JS adicional.

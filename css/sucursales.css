@@ -2,18 +2,14 @@
    SUCURSALES
    ============================================ */
 .sucursales {
-  background: var(--color-tinta);
-  color: var(--color-crema);
-  border-radius: 48px;
-  margin-inline: var(--space-md);
   padding-inline: var(--space-md);
 }
 .sucursales .contenedor { padding-inline: 0; }
 
-.sucursales .eyebrow { color: var(--color-naranja-suave); }
-.sucursales .seccion-titulo { color: var(--color-blanco); }
+.sucursales .eyebrow { color: var(--color-naranja-oscuro); }
+.sucursales .seccion-titulo { color: var(--color-tinta); }
 .sucursales__intro {
-  color: rgba(251, 243, 231, 0.7);
+  color: var(--color-tinta-suave);
   max-width: 54ch;
   margin-bottom: var(--space-lg);
 }
@@ -32,28 +28,29 @@
   text-align: left;
   font-family: inherit;
   cursor: pointer;
-  background: rgba(251, 243, 231, 0.05);
-  border: 1px solid rgba(251, 243, 231, 0.12);
+  background: var(--color-crema);
+  border: 1px solid rgba(36, 26, 18, 0.1);
   border-radius: var(--radius-card);
   overflow: hidden;
-  transition: transform 0.35s var(--ease-lente), background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: transform 0.35s var(--ease-lente), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 .sucursal:hover, .sucursal:focus-visible {
   transform: translateY(-8px);
-  background: rgba(251, 243, 231, 0.09);
   border-color: var(--color-naranja);
-  box-shadow: 0 24px 40px -20px rgba(0,0,0,0.5);
+  box-shadow: var(--shadow-suave);
 }
 
 .sucursal__foto {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
+  background: var(--color-durazno);
 }
 .sucursal__foto img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 30%; /* ajustá el % según la foto */
   transition: transform 0.5s var(--ease-lente);
 }
 .sucursal:hover .sucursal__foto img { transform: scale(1.08); }
@@ -61,7 +58,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.55));
+  background: linear-gradient(180deg, transparent 60%, rgba(36, 26, 18, 0.35));
 }
 
 .sucursal__badge {
@@ -87,11 +84,11 @@
   gap: 0.5rem;
 }
 
-.sucursal__nombre { font-family: var(--font-display); font-size: 1.2rem; }
+.sucursal__nombre { font-family: var(--font-display); font-size: 1.2rem; color: var(--color-tinta); }
 
 .sucursal__direccion {
   font-size: 0.88rem;
-  color: rgba(251, 243, 231, 0.65);
+  color: var(--color-tinta-suave);
 }
 
 .sucursal__etiquetas {
@@ -108,26 +105,29 @@
   border-radius: 999px;
 }
 .sucursal__especialidad {
-  background: rgba(232, 100, 26, 0.18);
-  color: var(--color-naranja-suave);
+  background: var(--color-durazno);
+  color: var(--color-naranja-oscuro);
 }
 .sucursal__horario-chip {
-  background: rgba(251, 243, 231, 0.1);
-  color: rgba(251, 243, 231, 0.8);
+  background: rgba(36, 26, 18, 0.06);
+  color: var(--color-tinta-suave);
 }
 
 .sucursal__ver {
   margin-top: 0.4rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--color-naranja-suave);
-  transition: gap 0.25s ease;
+  color: var(--color-naranja-oscuro);
+  transition: color 0.25s ease;
 }
-.sucursal:hover .sucursal__ver { color: var(--color-blanco); }
+.sucursal:hover .sucursal__ver { color: var(--color-naranja); }
 
 @media (max-width: 900px) {
+  .sucursales__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
   .sucursales__grid { grid-template-columns: 1fr; }
-  .sucursales { border-radius: 28px; margin-inline: var(--space-xs); padding-inline: var(--space-sm); }
+  .sucursales { padding-inline: var(--space-sm); }
 }
 
 /* ============================================

@@ -1,14 +1,24 @@
-/* ============================================
-   PÁGINA: INICIO — hero (sin gráfico de ojo)
-   ============================================ */
 .hero {
-  padding-top: calc(88px + var(--space-xl));
+  padding-top: calc(88px + var(--space-sm));
   padding-bottom: var(--space-xl);
 }
 .hero__contenido {
   max-width: 720px;
   margin-inline: auto;
   text-align: center;
+}
+.hero__imagen {
+  width: min(100%, 560px);
+  margin-inline: auto;
+  margin-bottom: var(--space-md);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-suave);
+}
+.hero__imagen img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 .hero__titulo { font-size: var(--fs-h1); color: var(--color-tinta); }
 .hero__titulo em { font-style: normal; color: var(--color-naranja); }
@@ -63,7 +73,9 @@
   .nosotros__intro-grid { grid-template-columns: 1fr; text-align: center; }
   .nosotros__intro-imagen { max-width: 420px; margin-inline: auto; }
 }
-
+@media (hover: hover) {
+  .nosotros__intro-imagen:hover img { transform: scale(1.05); }
+}
 /* --- Subtítulos centrados reutilizados en trayectoria / sucursales / reconocimientos --- */
 .nosotros__subtitulo { font-size: var(--fs-h3); margin-bottom: var(--space-lg); }
 .nosotros__subtitulo--centrado { text-align: center; }
