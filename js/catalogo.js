@@ -348,9 +348,15 @@
       modalSucursales.appendChild(span);
     });
 
-    const mensaje = encodeURIComponent(
+    const partesMensaje = [
       "Hola, quisiera consultar disponibilidad de: " + (p.nombre || "este producto")
-    );
+    ];
+
+    if (p.codigo_producto) {
+      partesMensaje.push("Código: " + p.codigo_producto);
+    }
+
+    const mensaje = encodeURIComponent(partesMensaje.join("\n"));
     modalWhatsapp.href = "https://wa.me/" + NUMERO_WHATSAPP + "?text=" + mensaje;
 
     modal.showModal();
