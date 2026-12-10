@@ -1,6 +1,4 @@
-// Abre el detalle de cada premio en un <dialog>.
-// Para agregar la descripción de un premio nuevo, sumá su data-titulo
-// como clave en el objeto DESCRIPCIONES de abajo.
+
 
 const DESCRIPCIONES = {
   "Mejor Óptica de La Paz 2023":
