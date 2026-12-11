@@ -332,24 +332,45 @@
 }
 
 /* --- Modal de detalle del premio --- */
+/* --- Modal de detalle del premio --- */
 .premio-modal {
   border: none;
   border-radius: var(--radius-card);
   padding: 0;
-  max-width: 480px;
   width: min(90vw, 480px);
+  max-width: 480px;
+  max-height: 88vh;              /* nunca más alto que la pantalla */
   background: var(--color-crema);
   box-shadow: var(--shadow-suave);
   overflow: hidden;
+  margin: auto;                  /* centrado */
+}
+.premio-modal[open] {
+  display: flex;                 /* solo cuando está abierto */
+  flex-direction: column;
+  animation: premio-modal-in 0.35s var(--ease-lente);
 }
 .premio-modal::backdrop { background: rgba(36, 26, 18, 0.55); backdrop-filter: blur(2px); }
-.premio-modal[open] { animation: premio-modal-in 0.35s var(--ease-lente); }
 @keyframes premio-modal-in {
   from { opacity: 0; transform: translateY(16px) scale(0.97); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
-.premio-modal__imagen { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-.premio-modal__contenido { padding: var(--space-md); }
+
+.premio-modal__imagen {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 35vh;              /* deja espacio para el texto */
+  object-fit: cover;
+  flex-shrink: 0;                /* la imagen no se comprime */
+}
+
+.premio-modal__contenido {
+  padding: var(--space-md);
+  overflow-y: auto;              /* el scroll es solo del texto */
+  min-height: 0;                 /* necesario para que funcione el scroll dentro de flex */
+  flex: 1 1 auto;
+}
+
 .premio-modal__fecha {
   display: inline-block;
   font-size: 0.78rem;
@@ -359,9 +380,16 @@
   font-weight: 600;
   margin-bottom: 0.4rem;
 }
-.premio-modal__titulo { font-size: 1.3rem; margin-bottom: 0.3rem; }
+.premio-modal__titulo { font-size: 1.3rem; margin-bottom: 0.3rem; overflow-wrap: anywhere; }
 .premio-modal__entidad { color: var(--color-tinta-suave); font-size: 0.9rem; margin-bottom: var(--space-sm); }
-.premio-modal__descripcion { font-size: 0.95rem; color: var(--color-tinta); }
+.premio-modal__descripcion {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-tinta);
+  overflow-wrap: anywhere;
+  white-space: pre-line;         /* respeta saltos de línea del texto */
+}
+
 .premio-modal__cerrar {
   position: absolute;
   top: 12px;
@@ -377,3 +405,6 @@
   cursor: pointer;
   z-index: 2;
 }
+
+/* Evita que la página de fondo se mueva con el modal abierto */
+body:has(.premio-modal[open]) { overflow: hidden; }
